@@ -9,7 +9,7 @@ src-tauri/gen/android/app/build/
 src-tauri/gen/android/build/
 src-tauri/gen/android/buildSrc/build/
 src-tauri/gen/android/local.properties
-src-tauri/gen/android/keystore.jks
+# 签名 keystore 随仓库开源（固定签名，见 build.gradle.kts 中的密码）
 *.iml
 
 # 系统文件
