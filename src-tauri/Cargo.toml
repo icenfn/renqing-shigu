@@ -1,0 +1,26 @@
+[package]
+name = "renqing-shigu"
+version = "0.1.0"
+description = "人情世故模拟器 - 一个关于面子、关系与分寸的开放城市游戏"
+authors = ["SenseNova"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "renqing_shigu_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

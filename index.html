@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>人情世故模拟器</title>
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <!-- 游戏内 HUD -->
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="stat-card">
+            <div class="brand-row">
+              <div class="brand">人情世故<span>模拟器</span></div>
+              <div class="clock" id="clock">18:00</div>
+            </div>
+            <div class="money" id="money">¥ 3,200</div>
+            <div class="bars">
+              <div class="bar-row">
+                <span class="bar-label">人情</span>
+                <div class="bar"><i id="bar-renqing" style="width:30%"></i></div>
+                <span class="bar-val" id="val-renqing">30</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">世故</span>
+                <div class="bar"><i id="bar-shigu" class="shigu" style="width:10%"></i></div>
+                <span class="bar-val" id="val-shigu">10</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">心情</span>
+                <div class="bar"><i id="bar-mood" class="mood" style="width:72%"></i></div>
+                <span class="bar-val" id="val-mood">72</span>
+              </div>
+            </div>
+            <div class="heat" id="heat" title="社会关注度"></div>
+          </div>
+        </div>
+
+        <div class="quest-card" id="questCard">
+          <div class="quest-kicker">当前任务</div>
+          <div class="quest-title" id="questTitle">入职第一天</div>
+          <div class="quest-desc" id="questDesc">去国贸中心找王姐报到</div>
+          <div class="quest-progress" id="questProgress"></div>
+        </div>
+
+        <div class="minimap-wrap">
+          <canvas id="minimap" width="220" height="220"></canvas>
+          <div class="minimap-ring"></div>
+          <div class="minimap-label" id="districtName">国贸</div>
+        </div>
+
+        <div class="crosshair" id="crosshair"></div>
+
+        <div class="speedo hidden" id="speedo">
+          <div class="speedo-val"><b id="speedoVal">0</b><small>km/h</small></div>
+          <div class="speedo-gear" id="speedoGear">D</div>
+        </div>
+
+        <div class="interact" id="interact">
+          <span class="key">E</span>
+          <span id="interactText">与 王姐 交谈</span>
+        </div>
+
+        <div class="toasts" id="toasts"></div>
+
+        <div class="controls-hint">
+          <span><b>WASD</b> 移动</span><span><b>Shift</b> 奔跑</span><span><b>空格</b> 跳</span>
+          <span><b>V</b> 切换视角</span><span><b>E</b> 互动</span><span><b>P</b> 手机</span>
+          <span><b>M</b> 地图</span><span><b>Esc</b> 菜单</span>
+        </div>
+
+        <div class="speedlines" id="speedlines"></div>
+      </div>
+
+      <!-- 手机 / 地图 -->
+      <div id="phone" class="hidden">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-head">
+            <div class="phone-time" id="phoneTime">18:00</div>
+            <div class="phone-title">人情世故 · 通讯录</div>
+          </div>
+          <div class="phone-body">
+            <div class="contact-list" id="contactList"></div>
+            <div class="phone-detail" id="phoneDetail">
+              <p class="phone-empty">选择一位联系人，查看关系档案。</p>
+            </div>
+          </div>
+          <div class="phone-foot">按 <b>P</b> 收起手机</div>
+        </div>
+      </div>
+
+      <!-- 对话框 -->
+      <div id="dialogue" class="hidden">
+        <div class="dlg-card">
+          <div class="dlg-head">
+            <div class="portrait" id="dlgPortrait">王</div>
+            <div>
+              <div class="dlg-name" id="dlgName">王姐</div>
+              <div class="dlg-role" id="dlgRole">部门主管 · 关系 12</div>
+            </div>
+            <div class="dlg-tags" id="dlgTags"></div>
+          </div>
+          <div class="dlg-text" id="dlgText"></div>
+          <div class="dlg-options" id="dlgOptions"></div>
+          <div class="dlg-foot">按 <b>1-4</b> 选择 · <b>Esc</b> 结束对话</div>
+        </div>
+      </div>
+
+      <!-- 标题界面 -->
+      <div id="title" class="overlay">
+        <div class="title-bg"></div>
+        <div class="title-wrap">
+          <div class="title-top">
+            <img class="title-seal" src="./icon.png" alt="" />
+            <div class="title-sub">A GAME ABOUT GETTING BY</div>
+          </div>
+          <h1 class="title-main">人情<span>世故</span>模拟器</h1>
+          <div class="title-cn">一个关于面子、关系与分寸的开放城市故事</div>
+          <div class="title-menu">
+            <button class="btn primary" id="btnStart">开始新的人生</button>
+            <button class="btn" id="btnContinue">继续上次的局</button>
+            <button class="btn" id="btnHow">操作说明</button>
+          </div>
+      <div class="title-version">v0.1 · Tauri + Three.js · 全程序化生成城市</div>
+        </div>
+      </div>
+
+      <!-- 竖屏提示（触屏设备） -->
+      <div id="rotate" class="hidden">
+        <div class="rotate-card">
+          <div class="rotate-icon">↻</div>
+          <h2>请把设备横过来</h2>
+          <p>《人情世故模拟器》为横屏设计，横过来看得更远。</p>
+        </div>
+      </div>
+
+      <!-- 暂停 -->
+      <div id="pause" class="overlay hidden">
+        <div class="panel">
+          <h2>先歇会儿，局还没散</h2>
+          <p class="muted">人情社会，来日方长。</p>
+          <div class="pause-menu">
+            <button class="btn primary" id="btnResume">继续</button>
+            <button class="btn" id="btnSave">保存进度</button>
+            <button class="btn" id="btnHow2">操作说明</button>
+            <button class="btn" id="btnTitle">回到标题</button>
+          </div>
+          <div class="pause-stats" id="pauseStats"></div>
+        </div>
+      </div>
+
+      <!-- 说明 -->
+      <div id="howto" class="overlay hidden">
+        <div class="panel wide">
+          <h2>怎么在这个城市活下去</h2>
+          <div class="howto-grid">
+            <div>
+              <h3>操作</h3>
+              <ul>
+                <li><b>WASD</b> 移动，<b>Shift</b> 奔跑，<b>空格</b> 跳</li>
+                <li><b>鼠标</b> 转视角，<b>滚轮</b> 拉近/推远</li>
+                <li><b>V</b> 第一/第三人称切换</li>
+                <li><b>E</b> 与最近的人互动，<b>F</b> 上/下车</li>
+                <li><b>1-4</b> 对话选项，<b>P</b> 手机通讯录，<b>M</b> 大地图</li>
+              </ul>
+            </div>
+            <div>
+              <h3>三条命</h3>
+              <ul>
+                <li><b>人情</b>：别人愿不愿意帮你。太高会让人有压力。</li>
+                <li><b>世故</b>：你读空气的本事，决定能说多体面的话。</li>
+                <li><b>心情</b>：太低会当场摆烂，说错话。</li>
+                <li><b>社会关注度</b>：惹事太多，街上的人都认识你了。</li>
+              </ul>
+            </div>
+          </div>
+          <button class="btn primary" id="btnHowClose">明白了</button>
+        </div>
+      </div>
+
+      <!-- 结局 -->
+      <div id="ending" class="overlay hidden">
+        <div class="panel wide ending">
+          <div class="ending-kicker">这一局，散了</div>
+          <h2 id="endingTitle">你成了这座城市里的人</h2>
+          <p id="endingText"></p>
+          <div class="ending-score" id="endingScore"></div>
+          <button class="btn primary" id="btnEndingBack">回到标题</button>
+        </div>
+      </div>
+
+      <div id="loading" class="overlay">
+        <div class="loader">
+          <div class="loader-title">正在生成这座城市</div>
+          <div class="loader-bar"><i></i></div>
+          <div class="loader-tip">人情不是欠出来的，是处出来的。</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
