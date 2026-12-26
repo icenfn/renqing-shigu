@@ -13,31 +13,18 @@
 
       <!-- 游戏内 HUD -->
       <div id="hud" class="hidden">
+        <div class="clock-top" id="clock">18:00</div>
+
         <div class="hud-top">
-          <div class="stat-card">
-            <div class="brand-row">
-              <div class="brand">人情世故<span>模拟器</span></div>
-              <div class="clock" id="clock">18:00</div>
-            </div>
+          <div class="minimap-wrap">
+            <canvas id="minimap" width="220" height="220"></canvas>
+            <div class="minimap-ring"></div>
+            <div class="minimap-label" id="districtName">国贸</div>
+          </div>
+          <div class="stat-strip">
             <div class="money" id="money">¥ 3,200</div>
-            <div class="bars">
-              <div class="bar-row">
-                <span class="bar-label">人情</span>
-                <div class="bar"><i id="bar-renqing" style="width:30%"></i></div>
-                <span class="bar-val" id="val-renqing">30</span>
-              </div>
-              <div class="bar-row">
-                <span class="bar-label">世故</span>
-                <div class="bar"><i id="bar-shigu" class="shigu" style="width:10%"></i></div>
-                <span class="bar-val" id="val-shigu">10</span>
-              </div>
-              <div class="bar-row">
-                <span class="bar-label">心情</span>
-                <div class="bar"><i id="bar-mood" class="mood" style="width:72%"></i></div>
-                <span class="bar-val" id="val-mood">72</span>
-              </div>
-            </div>
-            <div class="heat" id="heat" title="社会关注度"></div>
+            <div class="stat-line"><span>人情</span><b id="val-renqing">30</b></div>
+            <div class="stat-line"><span>世故</span><b id="val-shigu">10</b></div>
           </div>
         </div>
 
@@ -46,12 +33,6 @@
           <div class="quest-title" id="questTitle">入职第一天</div>
           <div class="quest-desc" id="questDesc">去国贸中心找王姐报到</div>
           <div class="quest-progress" id="questProgress"></div>
-        </div>
-
-        <div class="minimap-wrap">
-          <canvas id="minimap" width="220" height="220"></canvas>
-          <div class="minimap-ring"></div>
-          <div class="minimap-label" id="districtName">国贸</div>
         </div>
 
         <div class="crosshair" id="crosshair"></div>

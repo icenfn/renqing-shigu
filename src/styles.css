@@ -22,34 +22,29 @@ canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display:
 /* ---------- HUD ---------- */
 #hud { position: absolute; inset: 0; pointer-events: none; }
 
-.hud-top { position: absolute; top: 18px; left: 18px; }
-.stat-card {
-  min-width: 268px;
-  padding: 14px 16px 12px;
-  background: linear-gradient(160deg, rgba(20, 24, 33, 0.88), rgba(12, 14, 20, 0.72));
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+.hud-top { position: absolute; top: 16px; left: 16px; display: flex; align-items: flex-start; gap: 14px; }
+.stat-strip {
+  padding-top: 4px; display: flex; flex-direction: column; gap: 2px;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.6);
 }
-.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.brand { font-size: 13px; letter-spacing: 3px; color: var(--gold); font-weight: 600; }
-.brand span { color: var(--muted); font-weight: 400; margin-left: 4px; letter-spacing: 1px; }
-.clock { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); letter-spacing: 1px; }
 .money {
   font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
-  font-size: 26px; font-weight: 700; letter-spacing: 0.5px; margin: 6px 0 10px;
-  color: #f7e7bd; text-shadow: 0 0 18px rgba(244, 199, 106, 0.25);
+  font-size: 22px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 6px;
+  color: rgba(247, 231, 189, 0.92);
 }
-.bars { display: flex; flex-direction: column; gap: 6px; }
-.bar-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
-.bar-label { width: 26px; letter-spacing: 1px; }
-.bar { flex: 1; height: 5px; background: rgba(255, 255, 255, 0.08); border-radius: 3px; overflow: hidden; }
-.bar i { display: block; height: 100%; background: linear-gradient(90deg, #e8a23c, #f6d896); transition: width 0.35s ease; }
-.bar i.shigu { background: linear-gradient(90deg, #48b3a0, #9be6d3); }
-.bar i.mood { background: linear-gradient(90deg, #d7607a, #f4a0b1); }
-.bar-val { width: 26px; text-align: right; font-variant-numeric: tabular-nums; color: var(--txt); }
-.heat { margin-top: 9px; font-size: 12px; color: var(--red); letter-spacing: 3px; height: 12px; }
+.stat-line {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 13px; color: rgba(242, 236, 223, 0.62); letter-spacing: 1px;
+}
+.stat-line b { color: rgba(242, 236, 223, 0.92); font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat-line b.warn { color: var(--red); }
+
+.clock-top {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  font-size: 15px; letter-spacing: 2px; font-variant-numeric: tabular-nums;
+  color: rgba(242, 236, 223, 0.55);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
+}
 
 .quest-card {
   position: absolute; top: 18px; right: 18px; width: 268px;
@@ -65,7 +60,7 @@ canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display:
 .quest-progress i { flex: 1; height: 3px; background: rgba(255, 255, 255, 0.1); border-radius: 2px; }
 .quest-progress i.on { background: var(--gold); }
 
-.minimap-wrap { position: absolute; right: 18px; bottom: 18px; width: 220px; height: 220px; }
+.minimap-wrap { position: relative; width: 220px; height: 220px; flex: none; }
 #minimap {
   width: 220px; height: 220px; border-radius: 50%;
   background: rgba(8, 10, 14, 0.9);
@@ -122,7 +117,7 @@ canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display:
 
 /* 驾驶仪表 */
 .speedo {
-  position: absolute; right: 258px; bottom: 22px;
+  position: absolute; right: 18px; bottom: 18px;
   display: flex; align-items: flex-end; gap: 10px;
   padding: 8px 14px 8px 16px;
   background: linear-gradient(160deg, rgba(20, 24, 33, 0.86), rgba(10, 12, 18, 0.7));
@@ -292,13 +287,83 @@ canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display:
 .loader-tip { font-size: 11px; color: rgba(255, 255, 255, 0.3); letter-spacing: 2px; }
 
 @media (max-width: 900px) {
-  .quest-card { width: 220px; }
+  .quest-card { width: 210px; padding: 10px 12px; top: 12px; right: 12px; }
+  .quest-title { font-size: 14px; }
+  .quest-desc { font-size: 11px; }
   .controls-hint { display: none; }
-  .minimap-wrap { width: 150px; height: 150px; }
-  #minimap { width: 150px; height: 150px; }
-  .howto-grid { grid-template-columns: 1fr; }
-  .speedo { right: 18px; bottom: 182px; }
+  .hud-top { top: 12px; left: 12px; gap: 10px; }
+  .minimap-wrap { width: 140px; height: 140px; }
+  #minimap { width: 140px; height: 140px; }
+  .money { font-size: 18px; margin-bottom: 4px; }
+  .stat-line { font-size: 12px; }
+  .clock-top { font-size: 13px; top: 10px; }
+  .howto-grid { grid-template-columns: 1fr; gap: 12px; }
+  .speedo { right: 12px; bottom: 165px; }
+  .toasts { top: 52px; }
+  .interact { bottom: 64px; font-size: 13px; }
 }
+
+/* 手机横屏等矮屏：紧凑布局，避免纵向溢出 */
+@media (max-height: 520px) {
+  .title-wrap { padding: 0 28px; }
+  .title-top { margin-bottom: 8px; }
+  .title-seal { width: 34px; height: 34px; }
+  .title-main { font-size: clamp(34px, 10vh, 64px); letter-spacing: 4px; }
+  .title-cn { margin-top: 10px; font-size: 12px; }
+  .title-menu { margin-top: 18px; gap: 8px; }
+  .btn { padding: 10px 18px; font-size: 13px; }
+  .title-version { bottom: -36px; }
+  .panel { padding: 20px 22px; max-height: 92vh; overflow-y: auto; }
+  .panel h2 { font-size: 20px; }
+  .panel ul { line-height: 1.8; }
+  .howto-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  #bigmap canvas { width: min(640px, 88vh, 92vw); height: min(640px, 88vh, 92vw); }
+}
+
+/* 手机横屏：进一步压缩 HUD */
+@media (max-width: 780px) and (max-height: 460px) {
+  .minimap-wrap { width: 112px; height: 112px; }
+  #minimap { width: 112px; height: 112px; }
+  .minimap-label { font-size: 10px; letter-spacing: 2px; }
+  .quest-card { width: 172px; padding: 8px 10px; }
+  .quest-kicker { font-size: 9px; }
+  .quest-title { font-size: 13px; }
+  .quest-desc { font-size: 10px; line-height: 1.45; }
+  .money { font-size: 15px; }
+  .stat-line { font-size: 11px; }
+  .clock-top { font-size: 12px; top: 8px; }
+  .toasts { top: 34px; }
+  .toast { font-size: 12px; padding: 6px 12px; }
+  .speedo { bottom: 150px; padding: 6px 10px; }
+  .speedo-val b { font-size: 22px; }
+  .t-btns { right: 10px; bottom: 10px; gap: 8px; }
+  .t-btn.sm { min-width: 44px; height: 36px; font-size: 12px; }
+  .t-btn.big { min-width: 78px; height: 46px; font-size: 14px; }
+  .dlg-card { bottom: 10px; width: calc(100% - 20px); max-height: 92vh; overflow-y: auto; }
+  .dlg-head { padding: 8px 14px 6px; gap: 10px; }
+  .portrait { width: 36px; height: 36px; font-size: 16px; }
+  .dlg-name { font-size: 15px; }
+  .dlg-role { font-size: 11px; }
+  .dlg-text { padding: 2px 14px 8px; font-size: 13px; line-height: 1.65; min-height: 42px; }
+  .opt { padding: 8px 14px; font-size: 12px; gap: 8px; }
+  .opt:hover, .opt.focus { padding-left: 18px; }
+  .dlg-foot { display: none; }
+  .phone-frame { width: min(520px, 94vw); height: min(640px, 88vh); border-radius: 18px; padding: 10px 14px; }
+  .contact-list { width: 150px; }
+}
+
+/* 通用：手机/矮屏下的手机面板与对话框 */
+@media (max-width: 600px) {
+  .phone-frame { width: calc(100vw - 24px); height: min(640px, 88vh); border-radius: 16px; padding: 10px 12px; }
+  .phone-body { gap: 8px; }
+  .contact-list { width: 42%; }
+  .dlg-card { width: calc(100% - 20px); }
+  .dlg-tags { display: none; }
+}
+
+/* 手机面板 / 大地图自适应 */
+.phone-frame { width: min(520px, calc(100vw - 24px)); height: min(640px, calc(100vh - 24px)); }
+#bigmap canvas { width: min(640px, 90vmin); height: min(640px, 90vmin); }
 
 /* ---------- 触屏控制（手机 / 平板横屏） ---------- */
 body.touch #hud { pointer-events: none; }
@@ -322,8 +387,8 @@ body.touch canvas#scene { cursor: default; }
 .t-stick.hidden { display: none; }
 
 .t-btns {
-  position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 10px;
-  pointer-events: auto;
+  position: absolute; right:14px; bottom: 14px; display: flex; flex-direction: column; gap: 10px;
+  align-items: flex-end; pointer-events: auto;
 }
 .t-col { display: flex; gap: 8px; align-items: flex-end; }
 .t-col:first-child { flex-direction: row; }
@@ -334,7 +399,7 @@ body.touch canvas#scene { cursor: default; }
 }
 .t-btn.sm { min-width: 50px; height: 42px; }
 .t-btn.big { min-width: 96px; height: 56px; font-size: 15px; font-weight: 600; }
-.t-btn.menu { background: rgba(255, 255, 255, 0.06); color: var(--muted); font-size: 16px; min-width: 42px; }
+.t-btn.menu { background: rgba(255, 255, 255, 0.06); color: var(--muted); font-size: 16px; min-width: 42px; align-self: flex-end; }
 
 /* 竖屏横屏提示 */
 #rotate {

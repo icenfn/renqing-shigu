@@ -8,9 +8,7 @@ export class UI {
       hud: $('#hud'),
       clock: $('#clock'),
       money: $('#money'),
-      bars: { renqing: $('#bar-renqing'), shigu: $('#bar-shigu'), mood: $('#bar-mood') },
-      vals: { renqing: $('#val-renqing'), shigu: $('#val-shigu'), mood: $('#val-mood') },
-      heat: $('#heat'),
+      vals: { renqing: $('#val-renqing'), shigu: $('#val-shigu') },
       questTitle: $('#questTitle'),
       questDesc: $('#questDesc'),
       questProgress: $('#questProgress'),
@@ -42,18 +40,10 @@ export class UI {
   updateStats(S) {
     this.el.clock.textContent = fmtClock(S.time)
     this.el.money.textContent = fmtMoney(S.money)
-    this.el.bars.renqing.style.width = S.renqing + '%'
-    this.el.bars.shigu.style.width = S.shigu + '%'
-    this.el.bars.mood.style.width = S.mood + '%'
     this.el.vals.renqing.textContent = Math.round(S.renqing)
     this.el.vals.shigu.textContent = Math.round(S.shigu)
-    this.el.vals.mood.textContent = Math.round(S.mood)
-
-    // 人情债警告 & 热度
-    let heatText = ''
-    if (S.renqing >= 80) heatText += '⚠ 人情债缠身 '
-    if (S.heat >= 50) heatText += '🔥 街上都在议论你'
-    this.el.heat.textContent = heatText
+    // 人情债警告
+    this.el.vals.renqing.classList.toggle('warn', S.renqing >= 80)
 
     this.el.speedlines.classList.toggle('on', !!this._sprinting)
   }
