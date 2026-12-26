@@ -137,9 +137,10 @@ class Game {
   }
 
   _checkOrientation() {
+    // 只支持横屏：竖屏一律用遮罩提示，不做竖屏适配
     const portrait = window.innerHeight > window.innerWidth * 1.1
     const el = $('#rotate')
-    if (el) el.classList.toggle('hidden', !(this.isTouch && portrait))
+    if (el) el.classList.toggle('hidden', !portrait)
   }
 
   _bindEvents() {

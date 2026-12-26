@@ -9,6 +9,10 @@
   --txt: #f2ecdf;
   --muted: #a9a293;
   --font: "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+  --sa-l: env(safe-area-inset-left, 0px);
+  --sa-r: env(safe-area-inset-right, 0px);
+  --sa-t: env(safe-area-inset-top, 0px);
+  --sa-b: env(safe-area-inset-bottom, 0px);
 }
 
 * { box-sizing: border-box; }
@@ -22,7 +26,7 @@ canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display:
 /* ---------- HUD ---------- */
 #hud { position: absolute; inset: 0; pointer-events: none; }
 
-.hud-top { position: absolute; top: 16px; left: 16px; display: flex; align-items: flex-start; gap: 14px; }
+.hud-top { position: absolute; top: calc(16px + var(--sa-t)); left: calc(16px + var(--sa-l)); display: flex; align-items: flex-start; gap: 14px; }
 .stat-strip {
   padding-top: 4px; display: flex; flex-direction: column; gap: 2px;
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.6);
@@ -40,14 +44,14 @@ canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display:
 .stat-line b.warn { color: var(--red); }
 
 .clock-top {
-  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  position: absolute; top: calc(14px + var(--sa-t)); left: 50%; transform: translateX(-50%);
   font-size: 15px; letter-spacing: 2px; font-variant-numeric: tabular-nums;
   color: rgba(242, 236, 223, 0.55);
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
 }
 
 .quest-card {
-  position: absolute; top: 18px; right: 18px; width: 268px;
+  position: absolute; top: calc(18px + var(--sa-t)); right: calc(18px + var(--sa-r)); width: 268px;
   padding: 12px 14px;
   background: linear-gradient(200deg, rgba(20, 24, 33, 0.85), rgba(12, 14, 20, 0.7));
   border: 1px solid var(--line); border-right: 3px solid var(--gold);
@@ -78,7 +82,7 @@ canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display:
 .crosshair.on { opacity: 1; }
 
 .interact {
-  position: absolute; left: 50%; bottom: 88px; transform: translateX(-50%) translateY(8px);
+  position: absolute; left: 50%; bottom: calc(88px + var(--sa-b)); transform: translateX(-50%) translateY(8px);
   display: flex; align-items: center; gap: 10px;
   padding: 8px 16px 8px 8px; background: rgba(10, 12, 17, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 3px;
@@ -92,7 +96,7 @@ canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display:
   box-shadow: 0 2px 0 #8a6a28;
 }
 
-.toasts { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.toasts { position: absolute; left: 50%; top: calc(92px + var(--sa-t)); transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; align-items: center; }
 .toast {
   padding: 8px 16px; background: rgba(10, 12, 17, 0.86); border-left: 3px solid var(--gold);
   font-size: 13px; letter-spacing: 0.5px; border-radius: 2px; animation: toastIn .25s ease, toastOut .4s ease 2.6s forwards;
@@ -105,7 +109,7 @@ canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display:
 @keyframes toastOut { to { opacity: 0; transform: translateY(-8px); } }
 
 .controls-hint {
-  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: calc(18px + var(--sa-b)); transform: translateX(-50%);
   display: flex; gap: 14px; font-size: 11px; color: rgba(255, 255, 255, 0.38); letter-spacing: 0.5px;
   white-space: nowrap;
 }
@@ -117,7 +121,7 @@ canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display:
 
 /* 驾驶仪表 */
 .speedo {
-  position: absolute; right: 18px; bottom: 18px;
+  position: absolute; right: calc(18px + var(--sa-r)); bottom: calc(18px + var(--sa-b));
   display: flex; align-items: flex-end; gap: 10px;
   padding: 8px 14px 8px 16px;
   background: linear-gradient(160deg, rgba(20, 24, 33, 0.86), rgba(10, 12, 18, 0.7));
@@ -145,7 +149,7 @@ canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display:
 /* ---------- 对话 ---------- */
 #dialogue { position: absolute; inset: 0; pointer-events: none; }
 .dlg-card {
-  position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: calc(40px + var(--sa-b)); transform: translateX(-50%);
   width: min(860px, calc(100% - 48px));
   background: linear-gradient(180deg, rgba(16, 19, 27, 0.95), rgba(10, 12, 17, 0.96));
   border: 1px solid var(--line); border-radius: 5px;
@@ -287,20 +291,20 @@ canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display:
 .loader-tip { font-size: 11px; color: rgba(255, 255, 255, 0.3); letter-spacing: 2px; }
 
 @media (max-width: 900px) {
-  .quest-card { width: 210px; padding: 10px 12px; top: 12px; right: 12px; }
+  .quest-card { width: 210px; padding: 10px 12px; top: calc(12px + var(--sa-t)); right: calc(12px + var(--sa-r)); }
   .quest-title { font-size: 14px; }
   .quest-desc { font-size: 11px; }
   .controls-hint { display: none; }
-  .hud-top { top: 12px; left: 12px; gap: 10px; }
+  .hud-top { top: calc(12px + var(--sa-t)); left: calc(12px + var(--sa-l)); gap: 10px; }
   .minimap-wrap { width: 140px; height: 140px; }
   #minimap { width: 140px; height: 140px; }
   .money { font-size: 18px; margin-bottom: 4px; }
   .stat-line { font-size: 12px; }
-  .clock-top { font-size: 13px; top: 10px; }
+  .clock-top { font-size: 13px; top: calc(10px + var(--sa-t)); }
   .howto-grid { grid-template-columns: 1fr; gap: 12px; }
-  .speedo { right: 12px; bottom: 165px; }
-  .toasts { top: 52px; }
-  .interact { bottom: 64px; font-size: 13px; }
+  .speedo { right: calc(12px + var(--sa-r)); bottom: calc(165px + var(--sa-b)); }
+  .toasts { top: calc(52px + var(--sa-t)); }
+  .interact { bottom: calc(64px + var(--sa-b)); font-size: 13px; }
 }
 
 /* 手机横屏等矮屏：紧凑布局，避免纵向溢出 */
@@ -331,15 +335,15 @@ canvas#scene { position: absolute; inset: 0; width: 100%; height: 100%; display:
   .quest-desc { font-size: 10px; line-height: 1.45; }
   .money { font-size: 15px; }
   .stat-line { font-size: 11px; }
-  .clock-top { font-size: 12px; top: 8px; }
-  .toasts { top: 34px; }
+  .clock-top { font-size: 12px; top: calc(8px + var(--sa-t)); }
+  .toasts { top: calc(34px + var(--sa-t)); }
   .toast { font-size: 12px; padding: 6px 12px; }
-  .speedo { bottom: 150px; padding: 6px 10px; }
+  .speedo { bottom: calc(150px + var(--sa-b)); padding: 6px 10px; }
   .speedo-val b { font-size: 22px; }
-  .t-btns { right: 10px; bottom: 10px; gap: 8px; }
+  .t-btns { right: calc(10px + var(--sa-r)); bottom: calc(10px + var(--sa-b)); gap: 8px; }
   .t-btn.sm { min-width: 44px; height: 36px; font-size: 12px; }
   .t-btn.big { min-width: 78px; height: 46px; font-size: 14px; }
-  .dlg-card { bottom: 10px; width: calc(100% - 20px); max-height: 92vh; overflow-y: auto; }
+  .dlg-card { bottom: calc(10px + var(--sa-b)); width: calc(100% - 20px); max-height: 92vh; overflow-y: auto; }
   .dlg-head { padding: 8px 14px 6px; gap: 10px; }
   .portrait { width: 36px; height: 36px; font-size: 16px; }
   .dlg-name { font-size: 15px; }
@@ -387,7 +391,7 @@ body.touch canvas#scene { cursor: default; }
 .t-stick.hidden { display: none; }
 
 .t-btns {
-  position: absolute; right:14px; bottom: 14px; display: flex; flex-direction: column; gap: 10px;
+  position: absolute; right: calc(14px + var(--sa-r)); bottom: calc(14px + var(--sa-b)); display: flex; flex-direction: column; gap: 10px;
   align-items: flex-end; pointer-events: auto;
 }
 .t-col { display: flex; gap: 8px; align-items: flex-end; }
