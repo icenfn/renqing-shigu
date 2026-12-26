@@ -117,9 +117,6 @@ class Game {
     this._bindEvents()
     this._bindMenus()
     if (this.isTouch) this.touch.mount()
-    this._checkOrientation()
-    window.addEventListener('resize', () => this._checkOrientation())
-    window.addEventListener('orientationchange', () => this._checkOrientation())
 
     // 加载动画淡出
     setTimeout(() => {
@@ -134,13 +131,6 @@ class Game {
   // ================= 事件 =================
   _lockPointer() {
     if (!this.isTouch) $('#scene').requestPointerLock?.()
-  }
-
-  _checkOrientation() {
-    // 只支持横屏：竖屏一律用遮罩提示，不做竖屏适配
-    const portrait = window.innerHeight > window.innerWidth * 1.1
-    const el = $('#rotate')
-    if (el) el.classList.toggle('hidden', !portrait)
   }
 
   _bindEvents() {

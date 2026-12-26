@@ -405,19 +405,5 @@ body.touch canvas#scene { cursor: default; }
 .t-btn.big { min-width: 96px; height: 56px; font-size: 15px; font-weight: 600; }
 .t-btn.menu { background: rgba(255, 255, 255, 0.06); color: var(--muted); font-size: 16px; min-width: 42px; align-self: flex-end; }
 
-/* 竖屏横屏提示 */
-#rotate {
-  position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
-  background: rgba(3, 4, 7, 0.92); backdrop-filter: blur(8px);
-}
-#rotate.hidden { display: none; }
-.rotate-card {
-  text-align: center; padding: 40px 50px; border: 1px solid rgba(244, 199, 106, 0.3); border-radius: 10px;
-  background: rgba(14, 17, 24, 0.7);
-}
-.rotate-icon { font-size: 48px; color: var(--gold); margin-bottom: 14px; }
-.rotate-card h2 { font-size: 22px; margin: 0 0 8px; color: var(--txt); letter-spacing: 2px; }
-.rotate-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
 
-/* 标题界面版本号已在 .title-version；竖屏提示样式见 #rotate */
 
